@@ -1,0 +1,11 @@
+**/__pycache__
+.dockerignore
+.gitignore
+compose.yml
+config.toml
+Dockerfile
+glance.yml
+nodes-extension.png
+README.md
+screenshot.png
+.venv

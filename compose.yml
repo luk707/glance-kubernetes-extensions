@@ -1,0 +1,25 @@
+version: "3.8"
+
+services:
+  glance:
+    network_mode: host
+    image: glanceapp/glance:latest
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./glance.yml:/app/config/glance.yml:ro
+      - ~/.orbstack/run/docker.sock:/var/run/docker.sock
+    environment:
+      - TZ=UTC
+      - GLANCE_KUBERNETES_EXTENSIONS=http://localhost:8000
+
+  glance-kubernetes-extensions:
+    network_mode: host
+    build:
+      context: .
+    ports:
+      - "8000:8000"
+    environment:
+      - KUBERNETES_API_TOKEN=eyJhbGciOiJSUzI1NiIsImtpZCI6IkROZWYza2owR25xV2ZFOWVzVVpZQzlOdGhqSUhOLWpvUzZoY0ZZYlZGTTgifQ.eyJpc3MiOiJrdWJlcm5ldGVzL3NlcnZpY2VhY2NvdW50Iiwia3ViZXJuZXRlcy5pby9zZXJ2aWNlYWNjb3VudC9uYW1lc3BhY2UiOiJnbGFuY2UiLCJrdWJlcm5ldGVzLmlvL3NlcnZpY2VhY2NvdW50L3NlY3JldC5uYW1lIjoiZ2xhbmNlLWt1YmVybmV0ZXMtZXh0ZW5zaW9ucy1zYS1zZWNyZXQiLCJrdWJlcm5ldGVzLmlvL3NlcnZpY2VhY2NvdW50L3NlcnZpY2UtYWNjb3VudC5uYW1lIjoiZ2xhbmNlLWt1YmVybmV0ZXMtZXh0ZW5zaW9ucy1zYSIsImt1YmVybmV0ZXMuaW8vc2VydmljZWFjY291bnQvc2VydmljZS1hY2NvdW50LnVpZCI6IjI2YTMxZjVjLTk3OGYtNGRkNS1hMzUwLWU3NmJiNWUwOTE0NSIsInN1YiI6InN5c3RlbTpzZXJ2aWNlYWNjb3VudDpnbGFuY2U6Z2xhbmNlLWt1YmVybmV0ZXMtZXh0ZW5zaW9ucy1zYSJ9.dc8FpX2jnBTFu3Y3i1lLPcFBe7DK290CUNZFY7M_OXgm0odnQvg_hMqn8Msl3lnPusSBN6_X-nxDhQkngvYfEfjmwBJgv997_KGBK5rabLo0bVIr8Vlxw09Jm91qVMxpIttVkOsYF0Bdk1NSyTxQQ13UmoHQjuOLQS3WFbX8yM2x53RgHWbdu27y9ml0WtbZ0-wHNW_FgY8i3ZI5MbjiR8GlWiFxJ9LZxhwqHXwmGhtaXK907rDX2nh8wSbj9yHQIOMkLS275sQSrSyTbHkdz9TAbh2lvi02ku4nMqT6fRhQL69sVD82BWjpeALP1XdOu2o7Ynu23soKQbzAvIKG1w
+    volumes:
+      - ./config.toml:/app/config.toml:ro

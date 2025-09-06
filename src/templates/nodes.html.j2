@@ -1,0 +1,67 @@
+<ul class="list list-gap-10 collapsible-container" data-collapse-after="5">
+  {% for node in nodes %}
+  <li>
+    <ul class="list-horizontal-text">
+      <li class="color-highlight">{{ node.name }}</li>
+      <li>{{ node.architecture }}</li>
+    </ul>
+    <div class="server-stats">
+      <div class="flex-1">
+        <div class="flex items-end size-h5">
+          <div>CPU</div>
+          <div class="color-highlight margin-left-auto text-very-compact">
+            {{ node.cpu_usage_percent | round | int }}
+            <span class="color-base">%</span>
+          </div>
+        </div>
+        <div data-popover-type="html">
+          <div data-popover-html="">
+            <div class="flex">
+              <div class="size-h5">CPU</div>
+              <div class="value-separator"></div>
+              <div class="color-highlight text-very-compact">
+                {{ node.cpu_usage_percent | round | int }}
+                <span class="color-base size-h5">%</span>
+                <span class="color-base size-h5">of</span>
+                {{ node.cpu_capacity }}<span class="color-base size-h5">vCPU</span>
+              </div>
+            </div>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-value" style="--percent: {{ node.cpu_usage_percent }}"></div>
+          </div>
+        </div>
+      </div>
+      <div class="flex-1">
+        <div class="flex justify-between items-end size-h5">
+          <div>RAM</div>
+          <div class="color-highlight text-very-compact">4 <span class="color-base">%</span></div>
+        </div>
+        <div data-popover-type="html">
+          <div data-popover-html="">
+            <div class="flex">
+              <div class="size-h5">RAM</div>
+              <div class="value-separator"></div>
+              <div class="color-highlight text-very-compact">
+                {{ node.memory_usage_display_value }}
+                <span class="color-base size-h5">
+                  {{ node.memory_usage_display_unit }}
+                </span>
+                <span class="color-base size-h5">/</span>
+                {{ node.memory_capacity_display_value }}
+                <span class="color-base size-h5">
+                  {{ node.memory_capacity_display_unit }}
+                </span>
+              </div>
+            </div>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-value" style="--percent: {{ node.memory_usage_percent }}">
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </li>
+  {% endfor %}
+</ul>

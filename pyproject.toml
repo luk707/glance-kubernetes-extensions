@@ -1,0 +1,17 @@
+[project]
+name = "glance-kubernetes-extensions"
+version = "0.1.0"
+description = ""
+authors = [
+    { name = "Luke Harris", email = "6074660+luk707@users.noreply.github.com" },
+]
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "fastapi[standard] (>=0.115.12,<0.116.0)",
+    "jinja2 (>=3.1.6,<4.0.0)",
+    "pydantic (>=2.11.3,<3.0.0)",
+    "toml (>=0.10.2,<0.11.0)",
+    "kubernetes (>=32.0.1,<33.0.0)",
+    "humanize (>=4.12.2,<5.0.0)",
+]

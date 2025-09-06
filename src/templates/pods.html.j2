@@ -1,0 +1,82 @@
+<div class="pods-grid">
+  {% for pod in pods %}
+  <div data-popover-type="html">
+    <div data-popover-html="">
+      <div class="color-highlight text-truncate block pod-name" title="{{ pod.name }}">{{ pod.name }}</div>
+      <div class="flex">
+        <div class="size-h5">STATUS</div>
+        <div class="value-separator"></div>
+        <div class="color-highlight text-very-compact">
+          {{ pod.status }}
+        </div>
+      </div>
+      <div class="flex">
+        <div class="size-h5">UPTIME</div>
+        <div class="value-separator"></div>
+        <div class="color-highlight text-very-compact"
+          data-dynamic-relative-time="{{ pod.start_time.timestamp() | int }}"></div>
+      </div>
+      <div class="flex">
+        <div class="size-h5">NAMESPACE</div>
+        <div class="value-separator"></div>
+        <div class="color-highlight text-very-compact">
+          {{ pod.namespace }}
+        </div>
+      </div>
+      <div class="flex">
+        <div class="size-h5">NODE</div>
+        <div class="value-separator"></div>
+        <div class="color-highlight text-very-compact">
+          {{ pod.node }}
+        </div>
+      </div>
+      {# {{pod}} #}
+    </div>
+    <div
+      class="pod-indicator{% if pod.status == 'Running' %} pod-indicator-running{% endif %}{% if pod.status == 'Succeeded' %} pod-indicator-succeeded{% endif %}">
+    </div>
+  </div>
+  {% endfor %}
+</div>
+<style>
+  :root {
+    --color-pod-indicator-outline: hsl(240, 8%, calc(((9%) + 10% * 1)));
+    --color-pod-indicator-running: var(--color-positive);
+    --color-pod-indicator-succeeded: hsl(240, calc(8% * 1), calc(1 * 52%));
+    --color-pod-indicator-error: var(--color-negative);
+  }
+
+  .pods-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+  }
+
+  .pod-indicator {
+    width: 1.25rem;
+    height: 1.25rem;
+
+    outline: 1px solid var(--color-pod-indicator-outline);
+    outline-offset: 1px;
+    border-radius: var(--border-radius);
+
+    background-color: var(--color-pod-indicator-error);
+  }
+
+  .popover-active>.pod-indicator {
+    transition: outline-color .3s;
+    outline-color: var(--color-text-subdue);
+  }
+
+  .pod-indicator-running {
+    background-color: var(--color-pod-indicator-running);
+  }
+
+  .pod-indicator-succeeded {
+    background-color: var(--color-pod-indicator-succeeded);
+  }
+
+  .pod-name {
+    margin-bottom: .5rem;
+  }
+</style>

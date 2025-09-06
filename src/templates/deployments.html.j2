@@ -1,0 +1,22 @@
+<ul class="list list-gap-10 collapsible-container" data-collapse-after="5">
+  {% for deployment in deployments %}
+  <li>
+    <a class="size-h4 color-highlight block text-truncate">{{ deployment.name }}</a>
+    <div class="flex">
+      <div class="size-h5">NAMESPACE</div>
+      <div class="value-separator"></div>
+      <div class="color-highlight text-very-compact">
+        {{ deployment.namespace }}
+      </div>
+    </div>
+    <div class="flex">
+      <div class="size-h5">PODS</div>
+      <div class="value-separator"></div>
+      <div
+        class="{% if deployment.available == deployment.desired %}color-positive {% else %}color-highlight {% endif %}text-very-compact">
+        {{ deployment.available }} / {{ deployment.desired }}
+      </div>
+    </div>
+  </li>
+  {% endfor %}
+</ul>

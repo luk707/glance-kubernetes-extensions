@@ -1,0 +1,49 @@
+pages:
+  - name: k8s
+    columns:
+      - size: small
+        widgets:
+          - type: extension
+            cache: 1s
+            url: ${GLANCE_KUBERNETES_EXTENSIONS}/pods
+            allow-potentially-dangerous-html: true
+            parameters:
+              title: Pods
+              title_url: https://google.com
+              frameless: false
+          - type: extension
+            cache: 1s
+            url: ${GLANCE_KUBERNETES_EXTENSIONS}/deployments
+            allow-potentially-dangerous-html: true
+            parameters:
+              title: Deployments
+              title_url: https://google.com
+              frameless: false
+      - size: full
+        widgets:
+          - type: monitor
+            cache: 1m
+            title: Services
+            sites:
+              - title: Glance
+                url: https://glance.local
+                check-url: http://glance.default.svc.cluster.local
+                icon: di:glance
+          - type: extension
+            cache: 1s
+            url: ${GLANCE_KUBERNETES_EXTENSIONS}/deployments
+            allow-potentially-dangerous-html: true
+            parameters:
+              title: Deployments
+              title_url: https://google.com
+              frameless: false
+      - size: small
+        widgets:
+          - type: extension
+            cache: 1s
+            url: ${GLANCE_KUBERNETES_EXTENSIONS}/nodes
+            allow-potentially-dangerous-html: true
+            parameters:
+              title: Nodes
+              title_url: https://google.com
+              frameless: false
